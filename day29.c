@@ -1,49 +1,61 @@
 
 #include <stdio.h>
+#include <string.h>
 
 int main()
 {
-    int n, i, temp;
+    char s[100];
+    int i, left, right;
+    int start = 0, max = 0, len;
 
-    printf("Enter size of array: ");
-    scanf("%d", &n);
+    printf("Enter a string: ");
+    scanf("%99s", s);
 
-    int a[n];
+    len = strlen(s);
 
-    printf("Enter array elements: ");
-    for(i = 0; i < n; i++)
+    for(i = 0; i < len; i++)
     {
-        scanf("%d", &a[i]);
+        // Odd length palindrome
+        left = i;
+        right = i;
+
+        while(left >= 0 && right < len && s[left] == s[right])
+        {
+            if(right - left + 1 > max)
+            {
+                max = right - left + 1;
+                start = left;
+            }
+
+            left--;
+            right++;
+        }
+
+        // Even length palindrome
+        left = i;
+        right = i + 1;
+
+        while(left >= 0 && right < len && s[left] == s[right])
+        {
+            if(right - left + 1 > max)
+            {
+                max = right - left + 1;
+                start = left;
+            }
+
+            left--;
+            right++;
+        }
     }
 
-    // Cyclic Sort
-    i = 0;
+    printf("Longest Palindromic Substring: ");
 
-    while(i < n)
+    for(i = start; i < start + max; i++)
     {
-        if(a[i] >= 1 && a[i] <= n && a[i] != a[a[i] - 1])
-        {
-            temp = a[i];
-            a[i] = a[temp - 1];
-            a[temp - 1] = temp;
-        }
-        else
-        {
-            i++;
-        }
+        printf("%c", s[i]);
     }
 
-    // Find first missing positive number
-    for(i = 0; i < n; i++)
-    {
-        if(a[i] != i + 1)
-        {
-            printf("First missing positive number: %d", i + 1);
-            return 0;
-        }
-    }
-
-    printf("First missing positive number: %d", n + 1);
+    printf("\nLength: %d", max);
 
     return 0;
 }

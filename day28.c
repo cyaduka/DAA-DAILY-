@@ -1,61 +1,28 @@
 
 #include <stdio.h>
-#include <string.h>
 
 int main()
 {
-    char s[100];
-    int i, left, right;
-    int start = 0, max = 0, len;
+    int n, i;
+    long long a = 1, b = 1, c;
 
-    printf("Enter a string: ");
-    scanf("%99s", s);
+    printf("Enter number of stairs: ");
+    scanf("%d", &n);
 
-    len = strlen(s);
-
-    for(i = 0; i < len; i++)
+    if(n <= 0)
     {
-        // Odd length palindrome
-        left = i;
-        right = i;
-
-        while(left >= 0 && right < len && s[left] == s[right])
-        {
-            if(right - left + 1 > max)
-            {
-                max = right - left + 1;
-                start = left;
-            }
-
-            left--;
-            right++;
-        }
-
-        // Even length palindrome
-        left = i;
-        right = i + 1;
-
-        while(left >= 0 && right < len && s[left] == s[right])
-        {
-            if(right - left + 1 > max)
-            {
-                max = right - left + 1;
-                start = left;
-            }
-
-            left--;
-            right++;
-        }
+        printf("Number of ways: 1");
+        return 0;
     }
 
-    printf("Longest Palindromic Substring: ");
-
-    for(i = start; i < start + max; i++)
+    for(i = 2; i <= n; i++)
     {
-        printf("%c", s[i]);
+        c = a + b;
+        a = b;
+        b = c;
     }
 
-    printf("\nLength: %d", max);
+    printf("Number of ways: %lld", b);
 
     return 0;
 }

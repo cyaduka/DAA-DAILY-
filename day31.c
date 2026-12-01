@@ -1,26 +1,15 @@
 
 #include <stdio.h>
+#include <string.h>
 
-int main()
+void sort(char a[])
 {
-    int n, i, j, temp;
-    int left, right, sum;
+    int i, j;
+    char temp;
 
-    printf("Enter size of array: ");
-    scanf("%d", &n);
-
-    int a[n];
-
-    printf("Enter array elements: ");
-    for(i = 0; i < n; i++)
+    for(i = 0; i < strlen(a) - 1; i++)
     {
-        scanf("%d", &a[i]);
-    }
-
-    // Sort the array using Bubble Sort
-    for(i = 0; i < n - 1; i++)
-    {
-        for(j = 0; j < n - i - 1; j++)
+        for(j = 0; j < strlen(a) - i - 1; j++)
         {
             if(a[j] > a[j + 1])
             {
@@ -30,43 +19,43 @@ int main()
             }
         }
     }
+}
 
-    printf("Unique triplets are:\n");
+int main()
+{
+    char s[100], p[100];
+    char temp[100], pattern[100];
+    int i, j;
+    int n, m;
 
-    // Find triplets
-    for(i = 0; i < n - 2; i++)
+    printf("Enter main string: ");
+    scanf("%99s", s);
+
+    printf("Enter pattern: ");
+    scanf("%99s", p);
+
+    n = strlen(s);
+    m = strlen(p);
+
+    strcpy(pattern, p);
+    sort(pattern);
+
+    printf("Anagram indices: ");
+
+    for(i = 0; i <= n - m; i++)
     {
-        if(i > 0 && a[i] == a[i - 1])
-            continue;
-
-        left = i + 1;
-        right = n - 1;
-
-        while(left < right)
+        for(j = 0; j < m; j++)
         {
-            sum = a[i] + a[left] + a[right];
+            temp[j] = s[i + j];
+        }
 
-            if(sum == 0)
-            {
-                printf("%d %d %d\n", a[i], a[left], a[right]);
+        temp[m] = '\0';
 
-                left++;
-                right--;
+        sort(temp);
 
-                while(left < right && a[left] == a[left - 1])
-                    left++;
-
-                while(left < right && a[right] == a[right + 1])
-                    right--;
-            }
-            else if(sum < 0)
-            {
-                left++;
-            }
-            else
-            {
-                right--;
-            }
+        if(strcmp(temp, pattern) == 0)
+        {
+            printf("%d ", i);
         }
     }
 
