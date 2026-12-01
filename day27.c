@@ -1,28 +1,49 @@
-
+// Day 27 Question:
+// Mall Parking System: the parking lot is a 2D grid where 0 = empty spot
+// and 1 = occupied. Find the first available spot (row by row), park the
+// car there (mark it 1) and print its position. If none, print "Parking Full".
 #include <stdio.h>
-
 int main()
 {
-    int n, i;
-    long long a = 1, b = 1, c;
-
-    printf("Enter number of stairs: ");
-    scanf("%d", &n);
-
-    if(n <= 0)
+    int r, c, i, j;
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+    int lot[r][c];
+    printf("Enter parking lot (0 = empty, 1 = occupied):\n");
+    for(i = 0; i < r; i++)
     {
-        printf("Number of ways: 1");
+        for(j = 0; j < c; j++)
+        {
+            scanf("%d", &lot[i][j]);
+        }
+    }
+    int parked = 0;
+    for(i = 0; i < r && !parked; i++)
+    {
+        for(j = 0; j < c; j++)
+        {
+            if(lot[i][j] == 0)
+            {
+                lot[i][j] = 1;
+                printf("Car parked at Row %d, Column %d\n", i + 1, j + 1);
+                parked = 1;
+                break;
+            }
+        }
+    }
+    if(!parked)
+    {
+        printf("Parking Full\n");
         return 0;
     }
-
-    for(i = 2; i <= n; i++)
+    printf("Updated parking lot:\n");
+    for(i = 0; i < r; i++)
     {
-        c = a + b;
-        a = b;
-        b = c;
+        for(j = 0; j < c; j++)
+        {
+            printf("%d ", lot[i][j]);
+        }
+        printf("\n");
     }
-
-    printf("Number of ways: %lld", b);
-
     return 0;
 }
